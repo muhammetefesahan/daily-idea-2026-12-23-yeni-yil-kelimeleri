@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0709">
+  <title>Yeni Yıl Kelimeleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🎆 Yeni Yıl Kelimeleri</h1>
+    <p>Tabloda ilk gördüğün üç kelime yeni yılını anlatıyor. Kendi dileklerini de saklayıp arkadaşına gönderebilirsin.</p>
+  </header>
+  <main>
+    <section class="sol">
+      <div class="kart vurgu" id="tabloKart">
+        <div class="baslik"><h2 id="tabloBaslik"></h2><span class="rozet" id="bulunan"></span></div>
+        <div class="yazdirBaslik"><h2 id="yazBaslik"></h2><div id="yazNot"></div></div>
+        <div class="tablo" id="tablo"><svg id="cizim" aria-hidden="true"></svg><div class="harfler" id="harfler"></div></div>
+        <p class="durum" id="durum" aria-live="polite"></p>
+        <div class="dugmeler">
+          <button id="yeni">🎲 Yeni tablo</button>
+          <button id="ipucu" class="ikinci">💡 İpucu</button>
+          <button id="bastan" class="ikinci">↺ Baştan</button>
+          <button id="yazdir" class="ikinci">🖨️ Yazdır</button>
+          <button id="baglanti" class="ikinci">🔗 Arkadaşına gönder</button>
+        </div>
+      </div>
+    </section>
+    <section class="sag">
+      <div class="kart" id="yilKart">
+        <h2 id="yilBaslik"></h2>
+        <div class="yilim" id="yilim"></div>
+        <div class="dugmeler" style="margin-top:12px"><button id="kopyala" class="ikinci">📋 Yılımı kopyala</button><button id="goster" class="ikinci"></button></div>
+        <div class="liste" id="liste"></div>
+      </div>
+      <div class="kart" id="kurKart">
+        <h2>Kendi tablonu kur</h2>
+        <div id="kurKapali" hidden>
+          <p class="not ilk">Bu tabloyu sana biri gönderdi; saklı kelimeler burada görünmüyor.</p>
+          <div class="dugmeler"><button id="kendim" class="ikinci">✏️ Kendi tablomu kurayım</button></div>
+        </div>
+        <div id="kurForm">
+          <label>Kelimeler (her satıra bir tane)<textarea id="kelimeler" spellcheck="false"></textarea></label>
+          <label>Gizli mesaj (isteğe bağlı)<input id="mesaj" maxlength="60" placeholder="Mutlu yıllar"></label>
+          <div class="secenek" id="zorluk"></div>
+          <label><span>Tablo boyu: <b id="boyYazi"></b></span><input id="boy" type="range" min="6" max="20"></label>
+          <p class="uyari" id="hata" hidden></p>
+          <div class="dugmeler"><button id="ornek" class="ikinci">Örneğe dön</button></div>
+          <p class="not">Gizli mesajın harfleri tabloya dağılıyor. Bütün kelimeler bulununca parlıyor ve sırayla okunuyor.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

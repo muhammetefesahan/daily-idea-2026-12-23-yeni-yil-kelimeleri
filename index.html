@@ -1,0 +1,467 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0709">
+  <title>Yeni Yıl Kelimeleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --green: #5fcf7a; --soft: #c9b9a0; --kirmizi-yazi: #ff8f86;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; max-width: 1240px; margin: 0 auto; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 0; color: var(--soft); max-width: 820px; line-height: 1.4; }
+main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 18px; padding: 14px 28px 28px; align-items: start; max-width: 1240px; margin: 0 auto; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart.vurgu { border-color: var(--gold); }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.baslik { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.baslik h2 { margin: 0; }
+.rozet { border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 600; background: var(--border); color: var(--soft); }
+.rozet b { color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; line-height: 1.45; }
+.not.ilk { margin: 0 0 12px; }
+.not b { color: var(--cream); }
+.uyari { color: var(--kirmizi-yazi); font-size: 13px; margin: 0 0 10px; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--gold); color: var(--ink); }
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+input { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 10px; width: 100%; min-width: 0; font-size: 18px; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+label { display: grid; gap: 6px; font-size: 14px; color: var(--soft); margin-bottom: 12px; }
+.ikinci.acik { border-color: var(--gold); color: var(--gold); }
+textarea { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 10px; width: 100%; min-height: 150px; resize: vertical; line-height: 1.4; }
+textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+input { font-size: 16px; }
+input[type=range] { padding: 0; accent-color: var(--gold); border: 0; background: none; }
+label b { color: var(--cream); }
+.secenek { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.secenek button { font-size: 14px; padding: 7px 12px; }
+
+.tablo { position: relative; max-width: 640px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; background: var(--ink); border-radius: 12px; }
+.tablo svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tablo line { stroke-width: .78; stroke-linecap: round; opacity: .45; }
+.tablo line.secim { stroke: var(--gold); opacity: .55; }
+.harfler { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); container-type: inline-size; pointer-events: none; }
+.harfler span { aspect-ratio: 1; display: grid; place-items: center; font-weight: 600; font-size: calc(62cqw / var(--n)); line-height: 1; }
+.harfler span.mesaj { color: var(--ink); background: var(--gold); border-radius: 50%; font-weight: 800; }
+.durum { text-align: center; min-height: 24px; margin: 14px 0; color: var(--soft); line-height: 1.4; }
+.durum b { color: var(--cream); }
+.yilim { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.yilim div { background: var(--ink); border: 1px dashed var(--border); border-radius: 12px; padding: 14px 6px; text-align: center; font-weight: 800; font-size: 17px; overflow-wrap: anywhere; color: var(--soft); min-height: 52px; }
+.yilim div.dolu { border: 1px solid var(--gold); color: var(--gold); }
+.liste { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.liste span { font-size: 14px; padding: 5px 10px; border-radius: 9px; background: var(--ink); border: 1px solid var(--border); }
+.liste span.tamam { color: var(--green); border-color: var(--green); }
+.liste span.gizli { color: var(--soft); letter-spacing: 1px; }
+.yazdirBaslik { display: none; }
+
+@media (max-width: 900px) {
+  main { display: flex; flex-direction: column; align-items: stretch; padding: 12px 16px 24px; }
+  header { padding: 18px 16px 4px; }
+  .sol, .sag { display: contents; }
+  #tabloKart { order: 1; } #yilKart { order: 2; } #kurKart { order: 3; }
+}
+@media (max-width: 560px) { h1 { font-size: 26px; } #tabloKart { padding: 14px 10px; } }
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  header, .sag, .durum, .dugmeler, .tablo svg, .baslik { display: none !important; }
+  main { display: block; padding: 0; }
+  .kart { border: 0; background: none; padding: 0; }
+  .tablo { background: none; max-width: 16cm; border: 1px solid #000; }
+  .harfler span { color: #000; }
+  .harfler span.mesaj { background: none; color: #000; font-weight: 600; }
+  .yazdirBaslik { display: block; text-align: center; margin: 0 0 .6cm; font-size: 14pt; }
+  .yazdirBaslik h2 { color: #000; font-size: 22pt; margin: 0 0 .2cm; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>🎆 Yeni Yıl Kelimeleri</h1>
+    <p>Tabloda ilk gördüğün üç kelime yeni yılını anlatıyor. Kendi dileklerini de saklayıp arkadaşına gönderebilirsin.</p>
+  </header>
+  <main>
+    <section class="sol">
+      <div class="kart vurgu" id="tabloKart">
+        <div class="baslik"><h2 id="tabloBaslik"></h2><span class="rozet" id="bulunan"></span></div>
+        <div class="yazdirBaslik"><h2 id="yazBaslik"></h2><div id="yazNot"></div></div>
+        <div class="tablo" id="tablo"><svg id="cizim" aria-hidden="true"></svg><div class="harfler" id="harfler"></div></div>
+        <p class="durum" id="durum" aria-live="polite"></p>
+        <div class="dugmeler">
+          <button id="yeni">🎲 Yeni tablo</button>
+          <button id="ipucu" class="ikinci">💡 İpucu</button>
+          <button id="bastan" class="ikinci">↺ Baştan</button>
+          <button id="yazdir" class="ikinci">🖨️ Yazdır</button>
+          <button id="baglanti" class="ikinci">🔗 Arkadaşına gönder</button>
+        </div>
+      </div>
+    </section>
+    <section class="sag">
+      <div class="kart" id="yilKart">
+        <h2 id="yilBaslik"></h2>
+        <div class="yilim" id="yilim"></div>
+        <div class="dugmeler" style="margin-top:12px"><button id="kopyala" class="ikinci">📋 Yılımı kopyala</button><button id="goster" class="ikinci"></button></div>
+        <div class="liste" id="liste"></div>
+      </div>
+      <div class="kart" id="kurKart">
+        <h2>Kendi tablonu kur</h2>
+        <div id="kurKapali" hidden>
+          <p class="not ilk">Bu tabloyu sana biri gönderdi; saklı kelimeler burada görünmüyor.</p>
+          <div class="dugmeler"><button id="kendim" class="ikinci">✏️ Kendi tablomu kurayım</button></div>
+        </div>
+        <div id="kurForm">
+          <label>Kelimeler (her satıra bir tane)<textarea id="kelimeler" spellcheck="false"></textarea></label>
+          <label>Gizli mesaj (isteğe bağlı)<input id="mesaj" maxlength="60" placeholder="Mutlu yıllar"></label>
+          <div class="secenek" id="zorluk"></div>
+          <label><span>Tablo boyu: <b id="boyYazi"></b></span><input id="boy" type="range" min="6" max="20"></label>
+          <p class="uyari" id="hata" hidden></p>
+          <div class="dugmeler"><button id="ornek" class="ikinci">Örneğe dön</button></div>
+          <p class="not">Gizli mesajın harfleri tabloya dağılıyor. Bütün kelimeler bulununca parlıyor ve sırayla okunuyor.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module">
+// ---- core.mjs ----
+// Yeni Yıl Kelimeleri — tablo çekirdeği (arayüzden bağımsız, test edilebilir)
+
+// ---------- Harfler ----------
+// Türkçe metinlerdeki yaklaşık sıklık; doldurma harfleri göze Türkçe gibi görünsün diye
+const SIKLIK = { A: 12, E: 9, İ: 8, N: 7, R: 7, L: 6, I: 5, K: 5, D: 5, M: 4, Y: 3, U: 3, T: 3, S: 3, B: 3, O: 2, Ü: 2, Ş: 2, Z: 2, G: 1, Ç: 1, H: 1, Ğ: 1, V: 1, C: 1, Ö: 1, P: 1, F: 1 };
+const TORBA = Object.entries(SIKLIK).flatMap(([h, n]) => Array(n).fill(h));
+const EN_KISA = 3, EN_UZUN = 14, EN_COK = 24, EN_BUYUK = 20, EN_UZUN_MESAJ = 40;
+// "yeni ev" → "YENİEV": Türkçe büyük harf, harf olmayanlar atılır
+const harfler = s => [...s.toLocaleUpperCase('tr-TR')].filter(h => /\p{L}/u.test(h)).join('');
+const uzunluk = s => [...s].length;
+const ters = s => [...s].reverse().join('');
+
+// ---------- Rastgelelik: aynı tohum her cihazda aynı tabloyu verir ----------
+function rastgele(tohum) {
+  let a = tohum >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ---------- Kelime listesi ----------
+function kelimeHatalari(liste) {
+  const h = [], k = liste.map(harfler);
+  if (liste.length < 3) h.push('En az 3 kelime yaz.');
+  if (liste.length > EN_COK) h.push(`En çok ${EN_COK} kelime olabilir.`);
+  liste.forEach((ad, i) => {
+    const n = uzunluk(k[i]);
+    if (n < EN_KISA) h.push(`"${ad}" çok kısa; en az ${EN_KISA} harf olmalı.`);
+    else if (n > EN_UZUN) h.push(`"${ad}" çok uzun; en çok ${EN_UZUN} harf olabilir.`);
+  });
+  if (h.length) return h;
+  // Biri ötekinin içinde (düz ya da tersten) geçerse tabloda iki kez bulunur
+  for (let i = 0; i < k.length; i++) for (let j = 0; j < k.length; j++) {
+    if (i === j) continue;
+    if (k[i] === k[j]) { if (i < j) h.push(`"${liste[i]}" iki kez yazılmış.`); }
+    else if (k[j].includes(k[i]) || k[j].includes(ters(k[i]))) h.push(`"${liste[i]}" kelimesi "${liste[j]}" içinde de geçiyor; birini çıkar.`);
+  }
+  return h;
+}
+
+// ---------- Yönler ----------
+const ZORLUK = {
+  kolay: { ad: 'Kolay', not: 'sağa ve aşağı', yon: [[0, 1], [1, 0]] },
+  orta: { ad: 'Orta', not: 'sağa, aşağı ve çapraz', yon: [[0, 1], [1, 0], [1, 1], [-1, 1]] },
+  zor: { ad: 'Zor', not: 'her yöne, tersten de', yon: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]] },
+};
+const SEKIZ = ZORLUK.zor.yon;
+
+// Kelimenin tablodaki bütün yerleri (8 yön). Tersten de aynı okunan kelime aynı hücrelerde bir kez sayılır.
+function yerler(tablo, boy, kelime) {
+  const h = [...kelime], n = h.length, bulunan = new Map();
+  for (let r = 0; r < boy; r++) for (let c = 0; c < boy; c++) {
+    if (tablo[r * boy + c] !== h[0]) continue;
+    for (const [dr, dc] of SEKIZ) {
+      const sr = r + dr * (n - 1), sc = c + dc * (n - 1);
+      if (sr < 0 || sc < 0 || sr >= boy || sc >= boy) continue;
+      let i = 1; while (i < n && tablo[(r + dr * i) * boy + c + dc * i] === h[i]) i++;
+      if (i < n) continue;
+      const hucre = h.map((_, q) => (r + dr * q) * boy + c + dc * q);
+      const ad = Math.min(hucre[0], hucre[n - 1]) + '-' + Math.max(hucre[0], hucre[n - 1]);
+      if (!bulunan.has(ad)) bulunan.set(ad, hucre);
+    }
+  }
+  return [...bulunan.values()];
+}
+
+// Kelimelere ve mesaja göre önerilen boy
+function onerilenBoy(liste, mesaj = '') {
+  const k = liste.map(harfler), t = k.reduce((s, x) => s + uzunluk(x), 0);
+  return Math.min(EN_BUYUK, Math.max(8, ...k.map(x => uzunluk(x) + 1), Math.ceil(Math.sqrt((t + uzunluk(harfler(mesaj))) / 0.55))));
+}
+
+// ---------- Tablo ----------
+function dene(k, mesaj, boy, yonler, r) {
+  const tablo = Array(boy * boy).fill(null), yer = Array(k.length);
+  const kar = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const sira = kar(k.map((_, i) => i)).sort((a, b) => k[b].length - k[a].length);
+  for (const w of sira) {
+    const h = k[w], n = h.length;
+    let secim = null;
+    // Önce yönü seç, sonra yeri: çaprazlar da düzler kadar sık çıksın
+    for (const [dr, dc] of kar([...yonler])) {
+      const uygun = [], kesisen = [];
+      for (let y = 0; y < boy; y++) for (let x = 0; x < boy; x++) {
+        const sy = y + dr * (n - 1), sx = x + dc * (n - 1);
+        if (sy < 0 || sx < 0 || sy >= boy || sx >= boy) continue;
+        let ortak = 0, i = 0;
+        for (; i < n; i++) { const v = tablo[(y + dr * i) * boy + x + dc * i]; if (v === null) continue; if (v !== h[i]) break; ortak++; }
+        if (i < n || ortak === n) continue;
+        (ortak ? kesisen : uygun).push([y, x]);
+      }
+      const l = kesisen.length && (r() < 0.4 || !uygun.length) ? kesisen : uygun;
+      if (l.length) { const [y, x] = l[Math.floor(r() * l.length)]; secim = h.map((_, i) => (y + dr * i) * boy + x + dc * i); break; }
+    }
+    if (!secim) return null;
+    secim.forEach((p, i) => { tablo[p] = h[i]; });
+    yer[w] = secim;
+  }
+  // Gizli mesaj: harfleri artan hücrelere okuma sırasını koruyarak dağıtılır (yan yana dursa hemen okunurdu)
+  const bos = tablo.map((v, i) => (v === null ? i : -1)).filter(i => i >= 0);
+  if (bos.length < mesaj.length) return null;
+  const mesajYeri = kar([...bos]).slice(0, mesaj.length).sort((a, b) => a - b), mesajda = new Set(mesajYeri);
+  mesajYeri.forEach((p, i) => { tablo[p] = mesaj[i]; });
+  const serbest = new Set(bos.filter(x => !mesajda.has(x)));
+  for (const p of serbest) tablo[p] = TORBA[Math.floor(r() * TORBA.length)];
+  // Doldurma harfleri bir kelimeyi ikinci kez yazdıysa o harfleri değiştir
+  for (let tur = 0; tur < 40; tur++) {
+    let fazla = false;
+    for (let w = 0; w < k.length; w++) {
+      const l = yerler(tablo, boy, k[w].join(''));
+      if (l.length === 1) continue;
+      fazla = true;
+      const asil = [...yer[w]].sort((a, b) => a - b).join();
+      for (const y of l) {
+        if ([...y].sort((a, b) => a - b).join() === asil) continue;
+        const d = y.filter(p => serbest.has(p));
+        if (!d.length) return null;
+        tablo[d[Math.floor(r() * d.length)]] = TORBA[Math.floor(r() * TORBA.length)];
+      }
+    }
+    if (!fazla) return { boy, tablo, yer, mesajYeri };
+  }
+  return null;
+}
+
+// Döndürür: { boy, tablo: harf[], yer: hücre[][] (kelime sırasıyla), mesajYeri } ya da sığmazsa null
+function tabloKur({ kelimeler, mesaj = '', boy, zorluk = 'orta', tohum = 1 }) {
+  const k = kelimeler.map(x => [...harfler(x)]), m = [...harfler(mesaj)], r = rastgele(tohum);
+  for (let i = 0; i < 80; i++) { const t = dene(k, m, boy, ZORLUK[zorluk].yon, r); if (t) return t; }
+  return null;
+}
+
+// a'dan b'ye düz ya da çapraz çizgideki hücreler; çizgi değilse null
+function cizgi(a, b, boy) {
+  const dr = Math.floor(b / boy) - Math.floor(a / boy), dc = b % boy - a % boy, n = Math.max(Math.abs(dr), Math.abs(dc));
+  if (dr && dc && Math.abs(dr) !== Math.abs(dc)) return null;
+  return Array.from({ length: n + 1 }, (_, i) => a + (Math.sign(dr) * boy + Math.sign(dc)) * i);
+}
+// Parmak tam çizgide değilken en yakın yöne oturt
+function oturt(a, satir, sutun, boy) {
+  const ar = Math.floor(a / boy), ac = a % boy, y = satir - ar, x = sutun - ac;
+  if (!y && !x) return a;
+  const aci = Math.round(Math.atan2(y, x) / (Math.PI / 4)), dr = Math.round(Math.sin(aci * Math.PI / 4)), dc = Math.round(Math.cos(aci * Math.PI / 4));
+  let n = Math.max(Math.abs(y), Math.abs(x));
+  while (ar + dr * n < 0 || ar + dr * n >= boy || ac + dc * n < 0 || ac + dc * n >= boy) n--;
+  return (ar + dr * n) * boy + ac + dc * n;
+}
+// Seçilen iki uç hangi kelime? (iki yönden de olur) yoksa -1
+const secimiBul = (yer, a, b) => yer.findIndex(y => (y[0] === a && y[y.length - 1] === b) || (y[0] === b && y[y.length - 1] === a));
+
+// ---------- Bağlantı ----------
+function kodla({ kelimeler, mesaj, boy, zorluk, tohum }) {
+  const b = new TextEncoder().encode(JSON.stringify([1, kelimeler, mesaj, boy, zorluk, tohum]));
+  return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function coz(kod) {
+  try {
+    const s = atob(kod.replace(/-/g, '+').replace(/_/g, '/'));
+    const [v, kelimeler, mesaj, boy, zorluk, tohum] = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s, c => c.charCodeAt(0))));
+    if (v !== 1 || !Array.isArray(kelimeler) || !kelimeler.every(x => typeof x === 'string' && x.length <= 40) || kelimeHatalari(kelimeler).length) return null;
+    if (typeof mesaj !== 'string' || uzunluk(harfler(mesaj)) > EN_UZUN_MESAJ || !Object.hasOwn(ZORLUK, zorluk)) return null;
+    if (!Number.isInteger(boy) || boy < 5 || boy > EN_BUYUK || !Number.isInteger(tohum) || tohum < 0 || tohum > 4294967295) return null;
+    return { kelimeler, mesaj, boy, zorluk, tohum };
+  } catch { return null; }
+}
+
+const ORNEK = ['sağlık', 'huzur', 'aşk', 'bolluk', 'seyahat', 'başarı', 'neşe', 'cesaret', 'dostluk', 'şans', 'müzik', 'merak', 'yeni ev', 'uyku'];
+const ORNEK_MESAJ = 'Mutlu yıllar';
+
+// ---- app.mjs ----
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'yeni-yil-kelimeleri-v1';
+const RENK = ['#ffcf3a', '#5fcf7a', '#e8645c', '#6fb7ff', '#c792ff', '#ff9f45', '#4fd6cf', '#ff8fc4'];
+const simdi = new Date(), YIL = simdi.getFullYear() + (simdi.getMonth() >= 6 ? 1 : 0); // yılın ikinci yarısında gelecek yıl
+const yeniTohum = () => Math.floor(Math.random() * 4294967296);
+const buyuk = s => s.toLocaleUpperCase('tr-TR');
+
+let p = { kelimeler: ORNEK, mesaj: ORNEK_MESAJ, boy: onerilenBoy(ORNEK, ORNEK_MESAJ), zorluk: 'orta', tohum: yeniTohum() };
+let misafir = false, elleBoy = false, tablo = null, bulunan = [], acik = false, bas = null, son = null, surukle = false, secili = false;
+
+// ---------- Kurma ----------
+function kur(yeni) {
+  const h = kelimeHatalari(yeni.kelimeler);
+  if ([...harfler(yeni.mesaj)].length > EN_UZUN_MESAJ) h.push(`Gizli mesaj en çok ${EN_UZUN_MESAJ} harf olabilir.`);
+  let t = null, boy = yeni.boy;
+  if (!h.length) {
+    t = tabloKur(yeni);
+    // Boyu kendim seçtiysem sığana kadar büyüt
+    while (!t && !misafir && !elleBoy && boy < EN_BUYUK) t = tabloKur({ ...yeni, boy: ++boy });
+    if (!t) h.push('Kelimeler bu tabloya sığmıyor; tabloyu büyüt ya da kelime çıkar.');
+  }
+  $('hata').hidden = !h.length; $('hata').textContent = h.slice(0, 3).join(' ');
+  if (h.length) return false;
+  p = { ...yeni, boy }; tablo = t; bulunan = []; acik = false; bas = son = null; surukle = secili = false;
+  if (!misafir) { try { localStorage.setItem(ANAHTAR, kodla(p)); } catch { /* saklama kapalı olabilir */ } }
+  $('harfler').style.setProperty('--n', boy);
+  $('harfler').innerHTML = tablo.tablo.map(x => `<span>${x}</span>`).join('');
+  $('cizim').setAttribute('viewBox', `0 0 ${boy} ${boy}`);
+  formuDoldur(false); ciz();
+  durum('Kelimenin ilk harfinden son harfine sürükle ya da iki ucuna dokun.');
+  return true;
+}
+const durum = s => { $('durum').textContent = s; };
+
+// ---------- Çizim ----------
+function ciz() {
+  const n = p.boy, m = i => [i % n + 0.5, Math.floor(i / n) + 0.5];
+  const dogru = (a, b, ek) => { const [x1, y1] = m(a), [x2, y2] = m(b); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2 + (a === b ? 0.001 : 0)}" ${ek}/>`; };
+  $('cizim').innerHTML = bulunan.map((w, i) => dogru(tablo.yer[w][0], tablo.yer[w].at(-1), `stroke="${RENK[i % RENK.length]}"`)).join('')
+    + (bas !== null ? dogru(bas, son ?? bas, 'class="secim"') : '');
+  const N = p.kelimeler.length, bitti = bulunan.length === N, mesaj = harfler(p.mesaj);
+  $('tabloBaslik').textContent = `İlk gördüğün 3 kelime ${YIL} yılın`;
+  $('bulunan').textContent = `${bulunan.length} / ${N}`;
+  $('yilBaslik').textContent = `${YIL} yılım`;
+  $('yilim').innerHTML = [0, 1, 2].map(i => `<div class="${i < bulunan.length ? 'dolu' : ''}"></div>`).join('');
+  [...$('yilim').children].forEach((d, i) => { d.textContent = i < bulunan.length ? buyuk(p.kelimeler[bulunan[i]]) : i + 1 + '.'; });
+  $('kopyala').disabled = bulunan.length < 3; $('ipucu').disabled = bitti;
+  $('goster').textContent = acik ? '🙈 Listeyi gizle' : '👀 Listeyi göster';
+  $('liste').innerHTML = '';
+  p.kelimeler.forEach((ad, w) => {
+    const s = document.createElement('span'), t = bulunan.includes(w);
+    s.className = t ? 'tamam' : acik ? '' : 'gizli'; s.textContent = t || acik ? buyuk(ad) : '•'.repeat([...harfler(ad)].length);
+    $('liste').append(s);
+  });
+  const h = $('harfler').children, yak = new Set(bitti && mesaj ? tablo.mesajYeri : []);
+  for (let i = 0; i < h.length; i++) h[i].classList.toggle('mesaj', yak.has(i));
+  $('yazBaslik').textContent = `İlk gördüğün 3 kelime ${YIL} yılın`;
+  $('yazNot').textContent = `Tabloda ${N} kelime saklı · ${ZORLUK[p.zorluk].not}`;
+}
+
+// ---------- Seçme ----------
+function hucre(e) {
+  const k = $('tablo').getBoundingClientRect(), n = p.boy, sin = v => Math.max(0, Math.min(n - 1, v));
+  return [sin(Math.floor((e.clientY - k.top) / k.height * n)), sin(Math.floor((e.clientX - k.left) / k.width * n))];
+}
+function bitir(a, b) {
+  bas = son = null; secili = false;
+  const w = secimiBul(tablo.yer, a, b);
+  if (w < 0) { const c = cizgi(a, b, p.boy); durum(c ? `${c.map(i => tablo.tablo[i]).join('')} saklı kelimelerden değil.` : 'Bu iki harf aynı çizgide değil.'); }
+  else if (bulunan.includes(w)) durum(`${buyuk(p.kelimeler[w])} zaten bulunmuştu.`);
+  else {
+    bulunan.push(w); const ad = buyuk(p.kelimeler[w]), n = bulunan.length;
+    durum(n === p.kelimeler.length ? (harfler(p.mesaj) ? `Hepsini buldun! Gizli mesaj: ${buyuk(p.mesaj)}` : 'Hepsini buldun! 🎉')
+      : n < 3 ? `${ad}! ${3 - n} kelime daha bul.` : n === 3 ? `${YIL} yılın belli oldu: ${bulunan.map(i => buyuk(p.kelimeler[i])).join(', ')}` : `${ad} de tabloda saklıydı.`);
+  }
+  ciz();
+}
+$('tablo').addEventListener('pointerdown', e => {
+  if (e.button) return;
+  e.preventDefault(); try { $('tablo').setPointerCapture(e.pointerId); } catch { /* bazı aygıtlarda yok */ }
+  const [r, c] = hucre(e), i = r * p.boy + c;
+  if (secili && i !== bas) { bitir(bas, i); return; } // ikinci uca dokunuldu
+  if (secili) { bas = son = null; secili = false; ciz(); return; } // aynı harf: vazgeç
+  bas = son = i; surukle = true; ciz();
+});
+$('tablo').addEventListener('pointermove', e => {
+  if (!surukle) return;
+  const y = oturt(bas, ...hucre(e), p.boy); if (y !== son) { son = y; ciz(); }
+});
+$('tablo').addEventListener('pointerup', () => {
+  if (!surukle) return; surukle = false;
+  if (son !== bas) bitir(bas, son); else { secili = true; durum(`${tablo.tablo[bas]} seçildi; şimdi kelimenin öbür ucuna dokun.`); }
+});
+$('tablo').addEventListener('pointercancel', () => { surukle = secili = false; bas = son = null; ciz(); });
+
+// ---------- Düğmeler ----------
+$('yeni').addEventListener('click', () => { if (misafir) kendimKur(); else kur({ ...p, tohum: yeniTohum() }); });
+$('bastan').addEventListener('click', () => { bulunan = []; bas = son = null; surukle = secili = false; ciz(); durum('Baştan başladın.'); });
+$('ipucu').addEventListener('click', () => {
+  const k = p.kelimeler.map((_, i) => i).filter(i => !bulunan.includes(i)), w = k[Math.floor(Math.random() * k.length)];
+  bas = son = tablo.yer[w][0]; secili = true; ciz();
+  durum(`${[...harfler(p.kelimeler[w])].length} harfli bir kelime parlayan harften başlıyor. Son harfine dokun.`);
+});
+$('goster').addEventListener('click', () => { acik = !acik; ciz(); });
+$('yazdir').addEventListener('click', () => window.print());
+async function panoya(m, tamam) {
+  let oldu = true;
+  try { await navigator.clipboard.writeText(m); }
+  catch { const t = document.createElement('textarea'); t.value = m; document.body.append(t); t.select(); oldu = document.execCommand('copy'); t.remove(); }
+  durum(oldu ? tamam : 'Kopyalanamadı; tarayıcı izin vermedi.');
+}
+$('kopyala').addEventListener('click', () => panoya(`${YIL} yılım: ${bulunan.slice(0, 3).map(i => buyuk(p.kelimeler[i])).join(' · ')}`, 'Yılın kopyalandı.'));
+$('baglanti').addEventListener('click', () => panoya(location.href.split('#')[0] + '#k=' + kodla(p), location.protocol === 'file:' ? 'Bağlantı kopyalandı, ama sayfa senin bilgisayarındaki dosya; başkasında açılması için sayfayı internete koyman gerekiyor.' : 'Bağlantı kopyalandı. Açan kişi aynı tabloyu görür.'));
+
+// ---------- Form ----------
+function formuDoldur(hepsi) {
+  if (hepsi && !misafir) { $('kelimeler').value = p.kelimeler.join('\n'); $('mesaj').value = p.mesaj; }
+  $('boy').value = p.boy; $('boyYazi').textContent = `${p.boy} × ${p.boy}`;
+  for (const b of $('zorluk').children) { b.classList.toggle('acik', b.dataset.z === p.zorluk); b.setAttribute('aria-pressed', b.dataset.z === p.zorluk); }
+  $('kurForm').hidden = misafir; $('kurKapali').hidden = !misafir;
+  $('yeni').textContent = misafir ? '✏️ Kendi tablomu kurayım' : '🎲 Yeni tablo';
+}
+for (const [z, o] of Object.entries(ZORLUK)) { const b = document.createElement('button'); b.className = 'ikinci'; b.dataset.z = z; b.textContent = `${o.ad}: ${o.not}`; b.addEventListener('click', () => kur({ ...formdan(), zorluk: z })); $('zorluk').append(b); }
+function formdan() {
+  const kelimeler = $('kelimeler').value.split(/[\n,;]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean), mesaj = $('mesaj').value.trim();
+  return { ...p, kelimeler, mesaj, boy: elleBoy ? p.boy : onerilenBoy(kelimeler, mesaj), tohum: yeniTohum() };
+}
+$('kelimeler').addEventListener('change', () => kur(formdan()));
+$('mesaj').addEventListener('change', () => kur(formdan()));
+$('boy').addEventListener('input', () => { $('boyYazi').textContent = `${$('boy').value} × ${$('boy').value}`; });
+$('boy').addEventListener('change', () => { const eski = p.boy, onceki = elleBoy; elleBoy = true; if (!kur({ ...formdan(), boy: Number($('boy').value) })) { elleBoy = onceki; $('boy').value = eski; $('boyYazi').textContent = `${eski} × ${eski}`; } });
+$('ornek').addEventListener('click', () => { elleBoy = false; kur({ kelimeler: ORNEK, mesaj: ORNEK_MESAJ, boy: onerilenBoy(ORNEK, ORNEK_MESAJ), zorluk: 'orta', tohum: yeniTohum() }); formuDoldur(true); });
+
+// ---------- Açılış ----------
+function kendimKur() {
+  misafir = false; elleBoy = false; history.replaceState(null, '', location.pathname + location.search);
+  let k = null; try { k = coz(localStorage.getItem(ANAHTAR) || ''); } catch { /* saklama kapalı olabilir */ }
+  if (!k || !kur(k)) kur({ kelimeler: ORNEK, mesaj: ORNEK_MESAJ, boy: onerilenBoy(ORNEK, ORNEK_MESAJ), zorluk: 'orta', tohum: yeniTohum() });
+  formuDoldur(true);
+}
+function ac() {
+  const m = location.hash.match(/^#k=(.+)$/), g = m && coz(m[1]);
+  if (g) { misafir = true; if (kur(g)) return; }
+  kendimKur();
+  if (m) durum('Bu bağlantı bozuk; kendi tablonu gösteriyorum.');
+}
+$('kendim').addEventListener('click', kendimKur);
+window.addEventListener('hashchange', ac);
+ac();
+</script>
+</body>
+</html>
